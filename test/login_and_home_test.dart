@@ -20,6 +20,8 @@ void main() {
       home: const LoginScreen(),
     ));
 
+    expect(find.byKey(const ValueKey('login_wordmark_image')), findsOneWidget);
+    expect(find.bySemanticsLabel('LoopKos'), findsOneWidget);
     expect(find.text('Masuk'), findsWidgets);
     expect(find.text('Selamat Datang Kembali'), findsOneWidget);
 

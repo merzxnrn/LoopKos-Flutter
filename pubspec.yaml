@@ -66,6 +66,9 @@ flutter:
     - assets/images/app_bg.png
     - assets/images/bundle_card_bg.png
     - assets/images/abstract_3d.png
+    - assets/images/loopkos_logo.png
+    - assets/images/loopkos_logo_splash.png
+    - assets/images/loopkos_wordmark.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

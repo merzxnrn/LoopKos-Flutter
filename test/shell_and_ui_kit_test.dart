@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:loopkos_flutter/core/theme.dart';
+import 'package:loopkos_flutter/models/models.dart';
 import 'package:loopkos_flutter/providers/cart_provider.dart';
 import 'package:loopkos_flutter/screens/my_listings_screen.dart';
 import 'package:loopkos_flutter/screens/payment_details_screen.dart';
@@ -41,6 +42,7 @@ void main() {
     ));
 
     expect(find.text('Checkout'), findsOneWidget);
+    expect(find.byKey(const ValueKey('header_wordmark_image')), findsNothing);
     expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
     final backSize = tester.getSize(find.byTooltip('Kembali'));
     expect(backSize.width, greaterThanOrEqualTo(48));
@@ -48,6 +50,71 @@ void main() {
     final cartSize = tester.getSize(find.byTooltip('Keranjang'));
     expect(cartSize.width, greaterThanOrEqualTo(48));
     expect(cartSize.height, greaterThanOrEqualTo(48));
+  });
+
+  testWidgets('LoopKosHeader renders wordmark without title, keeps >=48dp tap target at 320px, and switches to tab 0', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final semantics = tester.ensureSemantics();
+
+    final cart = CartProvider();
+    for (var i = 0; i < 11; i++) {
+      cart.addItem(CartItem(
+        id: 'item-$i',
+        name: 'Barang $i',
+        price: 10000,
+        category: 'furnitur',
+        imageUrls: const [],
+        sellerId: 's1',
+        sellerName: 'Andi',
+        condition: 'Baik',
+        location: 'Depok',
+      ));
+    }
+
+    await tester.pumpWidget(ChangeNotifierProvider.value(
+      value: cart,
+      child: MaterialApp(
+        theme: AppTheme.darkTheme(),
+        home: const MainShell(
+          initialIndex: 1,
+          pages: [
+            Scaffold(appBar: LoopKosHeader(currentRoute: '/home'), body: Text('Tab Beranda')),
+            Scaffold(appBar: LoopKosHeader(currentRoute: '/bundle'), body: Text('Tab Bundle')),
+            Center(child: Text('Tab Jual')),
+            Center(child: Text('Tab Transaksi')),
+            Center(child: Text('Tab Profil')),
+          ],
+        ),
+      ),
+    ));
+
+    expect(find.text('Tab Bundle'), findsOneWidget);
+    expect(find.text('9+'), findsOneWidget);
+    expect(find.byKey(const ValueKey('header_wordmark_image')), findsOneWidget);
+
+    final homeBrandBtn = find.bySemanticsLabel('LoopKos, Beranda');
+    expect(homeBrandBtn, findsOneWidget);
+    expect(
+      tester.getSemantics(homeBrandBtn),
+      matchesSemantics(
+        label: 'LoopKos, Beranda',
+        isButton: true,
+        isFocusable: true,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+    final brandSize = tester.getSize(homeBrandBtn);
+    expect(brandSize.width, greaterThanOrEqualTo(48));
+    expect(brandSize.height, greaterThanOrEqualTo(48));
+    expect(tester.takeException(), isNull);
+
+    tester.semantics.tap(find.semantics.byLabel('LoopKos, Beranda'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tab Beranda'), findsOneWidget);
+    semantics.dispose();
   });
 
   testWidgets('MainShell switches between 5 tabs and preserves NavigationBar labels', (tester) async {

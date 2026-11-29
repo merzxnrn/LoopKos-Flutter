@@ -71,27 +71,27 @@ class LoopKosHeader extends StatelessWidget implements PreferredSizeWidget {
                   )
                 : Align(
                     alignment: Alignment.centerLeft,
-                    child: InkWell(
-                      onTap: () => MainShell.switchTab(context, 0),
-                      borderRadius: BorderRadius.circular(8),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            widthFactor: 1,
-                            child: RichText(
-                              text: const TextSpan(
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: -0.5,
-                                ),
-                                children: [
-                                  TextSpan(text: 'Loop', style: TextStyle(color: AppColors.textPrimary)),
-                                  TextSpan(text: 'Kos', style: TextStyle(color: AppColors.primaryText)),
-                                ],
+                    child: Semantics(
+                      container: true,
+                      label: 'LoopKos, Beranda',
+                      button: true,
+                      child: InkWell(
+                        onTap: () => MainShell.switchTab(context, 0),
+                        borderRadius: BorderRadius.circular(8),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              widthFactor: 1,
+                              child: Image.asset(
+                                'assets/images/loopkos_wordmark.png',
+                                key: const ValueKey('header_wordmark_image'),
+                                height: 28,
+                                fit: BoxFit.contain,
+                                alignment: Alignment.centerLeft,
+                                excludeFromSemantics: true,
                               ),
                             ),
                           ),

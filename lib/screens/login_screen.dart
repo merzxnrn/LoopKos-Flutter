@@ -214,23 +214,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    RichText(
-                      text: const TextSpan(
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -0.5,
-                        ),
-                        children: [
-                          TextSpan(
-                            text: 'Loop',
-                            style: TextStyle(color: AppColors.textPrimary),
-                          ),
-                          TextSpan(
-                            text: 'Kos',
-                            style: TextStyle(color: AppColors.primaryText),
-                          ),
-                        ],
+                    Semantics(
+                      label: 'LoopKos',
+                      image: true,
+                      child: Image.asset(
+                        'assets/images/loopkos_wordmark.png',
+                        key: const ValueKey('login_wordmark_image'),
+                        height: 38,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.centerLeft,
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -392,12 +384,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                     color: AppColors.mutedForeground,
                                     size: 20,
                                   ),
-                                  hintText: 'Lewati — pilih nanti',
+                                  hintText: 'Lewati, pilih nanti',
                                 ),
                                 items: [
                                   const DropdownMenuItem<String>(
                                     value: '',
-                                    child: Text('Lewati — pilih nanti'),
+                                    child: Text('Lewati, pilih nanti'),
                                   ),
                                   ...AppConstants.campusOptions.map(
                                     (c) => DropdownMenuItem<String>(

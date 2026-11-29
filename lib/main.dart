@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -11,7 +12,7 @@ import 'screens/login_screen.dart';
 import 'screens/my_listings_screen.dart';
 import 'screens/payment_details_screen.dart';
 import 'screens/product_detail_screen.dart';
-import 'widgets/app_background.dart';
+import 'screens/splash_screen.dart';
 import 'widgets/main_shell.dart';
 
 Future<void> main() async {
@@ -21,7 +22,7 @@ Future<void> main() async {
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
       statusBarBrightness: Brightness.dark,
-      systemNavigationBarColor: Color(0xFF060E1D),
+      systemNavigationBarColor: AppColors.background,
       systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
@@ -46,7 +47,7 @@ class LoopKosApp extends StatelessWidget {
         title: 'LoopKos',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.darkTheme(),
-        home: const _AuthGate(),
+        home: const AuthGate(),
         onGenerateRoute: (settings) {
           switch (settings.name) {
             case '/home':
@@ -70,7 +71,7 @@ class LoopKosApp extends StatelessWidget {
             case '/my-listings':
               return MaterialPageRoute(builder: (_) => const MyListingsScreen());
             default:
-              return MaterialPageRoute(builder: (_) => const _AuthGate());
+              return MaterialPageRoute(builder: (_) => const AuthGate());
           }
         },
       ),
@@ -78,63 +79,74 @@ class LoopKosApp extends StatelessWidget {
   }
 }
 
-class _AuthGate extends StatelessWidget {
-  const _AuthGate();
+class AuthGate extends StatefulWidget {
+  final Duration minSplashDuration;
+  final bool? isLoadingOverride;
+  final Widget? authenticatedChild;
+  final Widget? unauthenticatedChild;
+
+  const AuthGate({
+    super.key,
+    this.minSplashDuration = const Duration(milliseconds: 900),
+    this.isLoadingOverride,
+    this.authenticatedChild,
+    this.unauthenticatedChild,
+  });
+
+  @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  Timer? _splashTimer;
+  late bool _minHoldCompleted;
+
+  @override
+  void initState() {
+    super.initState();
+    // AuthProvider resolves null sessions synchronously before frame 1; holding
+    // briefly prevents a single-frame flash after the native splash hands off.
+    if (widget.minSplashDuration <= Duration.zero) {
+      _minHoldCompleted = true;
+    } else {
+      _minHoldCompleted = false;
+      _splashTimer = Timer(widget.minSplashDuration, () {
+        if (!mounted) return;
+        setState(() {
+          _minHoldCompleted = true;
+        });
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _splashTimer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
+    final bool isLoading;
+    final bool isAuthenticated;
 
-    if (auth.isLoading) {
-      return AppBackground(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    color: AppColors.cardGlass,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.borderGlass),
-                  ),
-                  child: const Icon(
-                    Icons.storefront_rounded,
-                    size: 36,
-                    color: AppColors.primaryText,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                const SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: AppColors.primaryText,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Memuat LoopKos...',
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
+    if (widget.isLoadingOverride != null) {
+      isLoading = widget.isLoadingOverride!;
+      isAuthenticated = widget.authenticatedChild != null;
+    } else {
+      final auth = context.watch<AuthProvider>();
+      isLoading = auth.isLoading;
+      isAuthenticated = auth.user != null;
     }
 
-    if (auth.user == null) {
-      return const LoginScreen();
+    if (isLoading || !_minHoldCompleted) {
+      return const SplashScreen();
     }
 
-    return const MainShell();
+    if (!isAuthenticated) {
+      return widget.unauthenticatedChild ?? const LoginScreen();
+    }
+
+    return widget.authenticatedChild ?? const MainShell();
   }
 }
