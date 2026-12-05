@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import '../core/constants.dart';
 
 class ApiService {
-  static Map<String, String> _headers([String? token]) {
+  static const Duration requestTimeout = Duration(seconds: 20);
+  static const Duration uploadTimeout = Duration(seconds: 45);
+
+  static Map<String, String> buildHeaders([String? token]) {
     final h = <String, String>{
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ${AppConstants.publicAnonKey}',
@@ -15,6 +19,36 @@ class ApiService {
     return h;
   }
 
+  static Map<String, dynamic> parseResponse(
+    http.Response res, {
+    String fallbackError = 'Permintaan gagal',
+  }) {
+    Map<String, dynamic>? data;
+    final trimmedBody = res.body.trim();
+    if (trimmedBody.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(trimmedBody);
+        if (decoded is Map<String, dynamic>) {
+          data = decoded;
+        }
+      } on FormatException {
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          throw Exception('Respons server tidak valid.');
+        }
+      }
+    }
+
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      final serverMessage = data?['error']?.toString().trim();
+      if (serverMessage != null && serverMessage.isNotEmpty) {
+        throw Exception(serverMessage);
+      }
+      throw Exception('$fallbackError (HTTP ${res.statusCode})');
+    }
+
+    return data ?? <String, dynamic>{};
+  }
+
   static Future<Map<String, dynamic>> _req(
     String method,
     String path, {
@@ -22,31 +56,35 @@ class ApiService {
     Map<String, dynamic>? body,
   }) async {
     final uri = Uri.parse('${AppConstants.serverUrl}$path');
-    final headers = _headers(token);
+    final headers = buildHeaders(token);
     late http.Response res;
 
-    switch (method) {
-      case 'GET':
-        res = await http.get(uri, headers: headers);
-        break;
-      case 'POST':
-        res = await http.post(uri, headers: headers, body: body != null ? jsonEncode(body) : null);
-        break;
-      case 'PUT':
-        res = await http.put(uri, headers: headers, body: body != null ? jsonEncode(body) : null);
-        break;
-      case 'DELETE':
-        res = await http.delete(uri, headers: headers);
-        break;
-      default:
-        throw Exception('Unsupported method $method');
+    try {
+      switch (method) {
+        case 'GET':
+          res = await http.get(uri, headers: headers).timeout(requestTimeout);
+          break;
+        case 'POST':
+          res = await http
+              .post(uri, headers: headers, body: body != null ? jsonEncode(body) : null)
+              .timeout(requestTimeout);
+          break;
+        case 'PUT':
+          res = await http
+              .put(uri, headers: headers, body: body != null ? jsonEncode(body) : null)
+              .timeout(requestTimeout);
+          break;
+        case 'DELETE':
+          res = await http.delete(uri, headers: headers).timeout(requestTimeout);
+          break;
+        default:
+          throw Exception('Unsupported method $method');
+      }
+    } on TimeoutException {
+      throw Exception('Koneksi timeout. Periksa jaringan internetmu lalu coba lagi.');
     }
 
-    final data = jsonDecode(res.body) as Map<String, dynamic>;
-    if (res.statusCode < 200 || res.statusCode >= 300) {
-      throw Exception(data['error'] ?? 'HTTP ${res.statusCode}');
-    }
-    return data;
+    return parseResponse(res);
   }
 
   // Auth / Profile
@@ -141,12 +179,12 @@ class ApiService {
       ..fields['bucket'] = bucket
       ..files.add(await http.MultipartFile.fromPath('file', file.path));
 
-    final streamed = await request.send();
-    final res = await http.Response.fromStream(streamed);
-    final data = jsonDecode(res.body) as Map<String, dynamic>;
-    if (res.statusCode < 200 || res.statusCode >= 300) {
-      throw Exception(data['error'] ?? 'Upload gagal');
+    try {
+      final streamed = await request.send().timeout(uploadTimeout);
+      final res = await http.Response.fromStream(streamed).timeout(uploadTimeout);
+      return parseResponse(res, fallbackError: 'Upload gagal');
+    } on TimeoutException {
+      throw Exception('Upload timeout. Periksa jaringan internetmu lalu coba lagi.');
     }
-    return data;
   }
 }

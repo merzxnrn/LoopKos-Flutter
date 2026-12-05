@@ -66,6 +66,23 @@ class AuthUser {
       joinedAt: joinedAt,
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'email': email,
+      'campus': campus,
+      'phone': phone,
+      'bank_account': bankAccount,
+      'bank_name': bankName,
+      'verified': verified,
+      'rating': rating,
+      'total_sales': totalSales,
+      'total_purchases': totalPurchases,
+      'joinedAt': joinedAt,
+    };
+  }
 }
 
 class CartItem {
@@ -98,6 +115,14 @@ class CartItem {
     this.bundleItems,
     this.discount = 0,
   });
+
+  /// Effective price after applying a clamped non-negative discount.
+  int get effectivePrice {
+    final safePrice = price < 0 ? 0 : price;
+    final safeDiscount = discount < 0 ? 0 : discount;
+    final net = safePrice - safeDiscount;
+    return net < 0 ? 0 : net;
+  }
 }
 
 class ReviewModel {
