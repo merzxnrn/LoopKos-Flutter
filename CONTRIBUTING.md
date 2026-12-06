@@ -1,47 +1,36 @@
+# Panduan Kontribusi Tim LoopKos Flutter
 
-# Contributing to LoopKos
+## 1. Aturan Branch
 
-Terima kasih telah tertarik untuk berkontribusi pada project LoopKos!
+Jangan melakukan commit perubahan fitur besar secara langsung ke branch `main`.
 
-## Getting Started
+Buat branch baru dengan format berikut:
 
-1. Clone repository.
-2. Buka folder project menggunakan Visual Studio Code.
-3. Jalankan perintah berikut:
+- `feat/<nama-fitur>` untuk penambahan fitur.
+- `fix/<nama-bug>` untuk perbaikan bug.
 
-```bash
-flutter pub get
-```
+## 2. Format Pesan Commit
 
-## Development Guidelines
+Gunakan awalan (*prefix*) yang jelas pada setiap pesan commit:
 
-- Gunakan struktur folder project yang sudah tersedia.
-- Tulis kode dengan rapi dan mudah dipahami.
-- Pastikan perubahan tidak merusak fitur yang sudah ada.
-- Lakukan testing sebelum melakukan commit.
+- `feat:` untuk penambahan fitur atau helper baru.
+- `fix:` untuk perbaikan bug.
+- `test:` untuk penambahan atau perbaikan pengujian.
+- `docs:` untuk dokumentasi.
+- `ci:` untuk konfigurasi GitHub Actions.
 
-## Running Tests
-
-Jalankan perintah berikut:
+Contoh pesan commit:
 
 ```bash
-flutter test
-```
-
-## Commit Guidelines
-
-Gunakan pesan commit yang jelas dan deskriptif.
-
-Contoh:
-
-```bash
+git commit -m "feat: add dark theme"
+git commit -m "fix: repair login validation"
+git commit -m "test: add theme configuration test"
 git commit -m "docs: add contributing guidelines"
 ```
 
-## Pull Requests
+## 3. Alur Pull Request & Review
 
-- Jelaskan perubahan yang dilakukan.
-- Pastikan kode sudah diuji.
-- Sertakan informasi tambahan jika diperlukan.
-
-Terima kasih telah berkontribusi pada LoopKos!
+1. Push branch ke GitHub dan buka Pull Request menuju branch `main`.
+2. Cantumkan `Closes #<issue-number>` pada deskripsi Pull Request.
+3. Pastikan pengecekan otomatis Flutter CI (`flutter analyze` dan `flutter test`) berhasil dengan status hijau.
+4. Minta minimal satu anggota tim untuk melakukan review dan memberikan persetujuan (*Approve*) sebelum perubahan di-merge oleh Lead.
