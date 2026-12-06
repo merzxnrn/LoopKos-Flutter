@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:loopkos_flutter/core/constants.dart';
 
@@ -19,5 +20,12 @@ void main() {
     expect(AppConstants.bankOptions, isNotEmpty);
     expect(AppConstants.campusOptions, contains('Universitas Indonesia'));
     expect(AppConstants.bankOptions, contains('Bank Mandiri'));
+  });
+
+  test('AppConstants.categoryIconData and conditions are valid', () {
+    expect(AppConstants.categoryIconData('furnitur'), Icons.chair_outlined);
+    expect(AppConstants.categoryIconData('elektronik'), Icons.bolt_outlined);
+    expect(AppConstants.categoryIconData(null), Icons.inventory_2_outlined);
+    expect(AppConstants.conditions, contains('Seperti Baru'));
   });
 }
