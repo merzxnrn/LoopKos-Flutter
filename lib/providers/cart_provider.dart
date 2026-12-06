@@ -8,6 +8,10 @@ class CartProvider extends ChangeNotifier {
   List<CartItem> get items => List.unmodifiable(_items);
   int get count => _items.length;
 
+  bool get isEmpty => _items.isEmpty;
+
+  bool containsItem(String id) => _items.any((i) => i.id == id);
+
   /// Resolves a non-empty seller identifier so missing backend `sellerId` values
   /// cannot bypass single-seller cart and checkout guards.
   static String resolveSellerId({
