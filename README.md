@@ -52,7 +52,7 @@ test/              # Unit & widget test suite
 | 4 | Suci Nur Aisyah | [@cicithekid](https://github.com/cicithekid) |
 | 5 | Benedicta Chika | [@chikaciku](https://github.com/chikaciku) |
 | 6 | Aliyah Putri Ananta | [@aliyannt](https://github.com/aliyannt) |
-| 7 | Sheva Fairuz Rafid Rifa'i | *(tambahkan username GitHub)* |
+| 7 | Sheva Fairuz Rafid Rifa'i | [@fairuz789](https://github.com/fairuz789) |
 
 ---
 
