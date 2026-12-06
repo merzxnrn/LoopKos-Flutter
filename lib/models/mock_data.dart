@@ -126,7 +126,7 @@ class MockData {
       'imageUrls': <String>[],
       'location': 'Kost Harmoni, Jl. Melati 78',
       'status': 'available',
-    },
+    },    
     {
       'id': '7',
       'name': 'Jaket Hoodie Kampus Ukuran L',
@@ -224,6 +224,21 @@ class MockData {
         {'name': 'Kipas Angin Maspion', 'price': 120000, 'category': 'elektronik'},
       ],
     },
+    {
+      'id': 'b3',
+      'name': 'Paket Belajar & Buku Mahasiswa',
+      'totalPrice': 205000,
+      'discount': 25000,
+      'sellerId': '2',
+      'sellerName': 'Siti Nurhaliza',
+      'sellerPhone': '0812-3456-7890',
+      'location': 'ITB',
+      'imageUrls': <String>[],
+      'items': [
+        {'name': 'Paket Buku Kalkulus & Algoritma', 'price': 110000, 'category': 'buku'},
+        {'name': 'Jaket Hoodie Kampus Ukuran L', 'price': 95000, 'category': 'pakaian'},
+      ],
+    },
   ];
 
   static const List<ReviewModel> reviews = [
@@ -240,6 +255,13 @@ class MockData {
       rating: 4.5,
       comment: 'Sesuai deskripsi, harga mahasiswa banget. Recommended!',
       date: '1 minggu lalu',
+    ),
+    ReviewModel(
+      id: 'r3',
+      userName: 'Fajar Nugroho',
+      rating: 4.8,
+      comment: 'Paket bundle hemat banget buat pindahan kos semester baru.',
+      date: '3 hari lalu',
     ),
   ];
 }
