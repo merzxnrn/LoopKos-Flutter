@@ -112,4 +112,30 @@ void main() {
     expect(cart.hasDifferentSeller('seller-1'), isTrue);
     expect(cart.hasDifferentSeller(''), isTrue);
   });
+test('CartProvider tracks isEmpty and containsItem across add and remove', () {
+  final cart = CartProvider();
+
+  expect(cart.isEmpty, isTrue);
+  expect(cart.containsItem('p1'), isFalse);
+
+  cart.addItem(CartItem(
+    id: 'p1',
+    name: 'Lampu Meja',
+    price: 65000,
+    category: 'elektronik',
+    imageUrls: const [],
+    sellerId: 'seller-1',
+    sellerName: 'Andi',
+    condition: 'Baik',
+    location: 'Surabaya',
+  ));
+
+  expect(cart.isEmpty, isFalse);
+  expect(cart.containsItem('p1'), isTrue);
+
+  cart.removeItem('p1');
+
+  expect(cart.isEmpty, isTrue);
+  expect(cart.containsItem('p1'), isFalse);
+});
 }
