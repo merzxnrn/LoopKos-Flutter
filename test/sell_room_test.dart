@@ -94,6 +94,11 @@ void main() {
     expect(SellRoomScreen.clampBundleDiscount(150000, 100000), 100000);
     expect(SellRoomScreen.clampBundleDiscount(50000, 0), 0);
   });
+   test('SellRoomScreen.clampBundleDiscount handles zero, exact total, and negative total', () {
+    expect(SellRoomScreen.clampBundleDiscount(0, 100000), 0);
+    expect(SellRoomScreen.clampBundleDiscount(100000, 100000), 100000);
+    expect(SellRoomScreen.clampBundleDiscount(10000, -50000), 0);
+  });
 
   testWidgets('SellRoomScreen Step 2 clamps negative/excessive discount preview and avoids squeezing Harga at 320px', (tester) async {
     tester.view.physicalSize = const Size(320, 640);
