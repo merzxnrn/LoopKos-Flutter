@@ -21,3 +21,7 @@
 - Produk: `GET /products`, `GET /products/:id`, `POST /products`, `DELETE /products/:id`
 - Bundle: `GET /bundles`, `POST /bundles`
 - Transaksi & Upload: `GET /transactions`, `POST /transactions`, `PUT /transactions/:id`, `POST /upload`
+
+## 4. Pengujian (`test/`)
+
+- `test/constants_test.dart`: Unit test untuk `AppConstants.formatRp`, `AppConstants.formatPhoneForWa`, `AppConstants.categoryIconData`, serta validasi `campusOptions`, `bankOptions`, dan `conditions`.
