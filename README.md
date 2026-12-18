@@ -44,15 +44,15 @@ test/              # Unit & widget test suite
 
 ## Anggota Kelompok
 
-| No | Nama Lengkap | GitHub |
+| No | Nama Lengkap+NRP | GitHub |
 |---|---|---|
-| 1 | Narendra Prima Putra Mandira | [@merzxnrn](https://github.com/merzxnrn) |
-| 2 | Azhar Azizi | [@azeharazizi](https://github.com/azeharazizi) |
-| 3 | Mario Bimawan | [@mariobimawansetyo-hue](https://github.com/mariobimawansetyo-hue) |
-| 4 | Suci Nur Aisyah | [@cicithekid](https://github.com/cicithekid) |
-| 5 | Benedicta Chika | [@chikaciku](https://github.com/chikaciku) |
-| 6 | Aliyah Putri Ananta | [@aliyannt](https://github.com/aliyannt) |
-| 7 | Sheva Fairuz Rafid Rifa'i | [@fairuz789](https://github.com/fairuz789) |
+| 1 | Narendra Prima Putra Mandira 5051241036 | [@merzxnrn](https://github.com/merzxnrn) |
+| 2 | Azhar Azizi 5051241002| [@azeharazizi](https://github.com/azeharazizi) |
+| 3 | Mario Bimawan 5051241003 | [@mariobimawansetyo-hue](https://github.com/mariobimawansetyo-hue) |
+| 4 | Suci Nur Aisyah 5051241013| [@cicithekid](https://github.com/cicithekid) |
+| 5 | Benedicta Chika 5051241015 | [@chikaciku](https://github.com/chikaciku) |
+| 6 | Aliyah Putri Ananta 5051241022 | [@aliyannt](https://github.com/aliyannt) |
+| 7 | Sheva Fairuz Rafid Rifa'i 5051241003 | [@fairuz789](https://github.com/fairuz789) |
 
 ---
 
