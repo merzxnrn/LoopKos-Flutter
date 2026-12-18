@@ -48,7 +48,7 @@ test/              # Unit & widget test suite
 |---|---|---|
 | 1 | Narendra Prima Putra Mandira 5051241036 | [@merzxnrn](https://github.com/merzxnrn) |
 | 2 | Azhar Azizi 5051241002| [@azeharazizi](https://github.com/azeharazizi) |
-| 3 | Mario Bimawan 5051241003 | [@mariobimawansetyo-hue](https://github.com/mariobimawansetyo-hue) |
+| 3 | Mario Bimawan 5051241007 | [@mariobimawansetyo-hue](https://github.com/mariobimawansetyo-hue) |
 | 4 | Suci Nur Aisyah 5051241013| [@cicithekid](https://github.com/cicithekid) |
 | 5 | Benedicta Chika 5051241015 | [@chikaciku](https://github.com/chikaciku) |
 | 6 | Aliyah Putri Ananta 5051241022 | [@aliyannt](https://github.com/aliyannt) |
